@@ -36,7 +36,7 @@ Based on benchmarking results, **TRAM** and **SAM 3D Body** were selected as fin
 Statistical validation via Wilcoxon signed-rank tests (Holm-Bonferroni corrected), effect size r = z/√n, unit of analysis = per-take mean error.
 
 ### Clinical / biomechanical metrics
-- **Joint angle error** — degrees, derived from OpenSim Inverse Kinematics, compared against MoCap-derived IK ground truth
+- **Joint angle error** — degrees, derived from OpenSim Inverse Kinematics, comparing predicted-model IK output against IK computed from the **GT SMPL-X mesh** (Volumetric Capture Lab), both run through the *same* virtual-marker/OpenSim pipeline. Note: the ground truth here is **not** physical marker-based MoCap — AIT-CP-GAIT's ground truth is SMPL-X mesh parameters, not raw MoCap marker trajectories.
 
 > Proxy mesh metrics (PA-MPJPE/PVE/PA-MPVPE) were found to be only weakly correlated with clinical joint angle accuracy (Spearman ρ = 0.37, non-significant). OpenSim IK-based angle validation is therefore treated as the primary downstream clinical metric.
 
@@ -68,7 +68,7 @@ SMPL mesh → virtual anatomical markers (.trc) → OpenSim model scaling → In
 
    | Wrapper | Source | Notes |
    |---|---|---|
-   | `gt_to_trc_wrapper.py` | MoCap ground truth | Reads cached `verts` from `.npz` (keys: `joints`/`verts`/`pelvis`); gender from `GAIT_GENDER` dict |
+   | `gt_to_trc_wrapper.py` | GT SMPL-X mesh (Volumetric Capture Lab) | Reads cached `verts` from `.npz` (keys: `joints`/`verts`/`pelvis`); gender from `GAIT_GENDER` dict |
    | `sam3d_to_trc_wrapper.py` | SAM 3D Body | Groups per-frame `.npz` files by take (regex), stacks `vertices_smpl` |
    | `tram_to_trc_wrapper.py` | TRAM | Runs real SMPL forward pass from `pred_rotmat` / `pred_shape` / `pred_trans` |
 
@@ -81,7 +81,7 @@ SMPL mesh → virtual anatomical markers (.trc) → OpenSim model scaling → In
    OpenSim IK solves joint angles from scaled model + marker trajectories.
 
 5. **Validation**
-   Estimated joint angles are compared against MoCap-derived IK ground truth (per-joint error, degrees) — the clinically relevant validation metric requested for this thesis.
+   Estimated joint angles (from predicted meshes) are compared against joint angles obtained by running the same pipeline on the GT SMPL-X mesh (per-joint error, degrees) — the clinically relevant validation metric requested for this thesis.
 
 ### Coordinate space handling
 
@@ -110,7 +110,7 @@ All HMR model outputs are in **camera space** and require `camera_to_world` tran
 - [x] Evaluation pipeline — all 7 models (PA-MPJPE / PVE / PA-MPVPE)
 - [x] Statistical benchmarking (Wilcoxon signed-rank, Holm-Bonferroni)
 - [x] Biomechanical validation pipeline — SMPL → .trc → OpenSim scaling → IK
-- [ ] IK joint angle validation against MoCap ground truth (in progress)
+- [ ] IK joint angle validation against GT SMPL-X mesh (same pipeline) (in progress)
 - [ ] SAM 3D Body fine-tuning (LoRA)
 - [ ] Deployment (FastAPI / ONNX)
 
