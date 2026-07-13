@@ -1,5 +1,4 @@
-# Markerless Gait Analysis for Cerebral Palsy — HMR Benchmarking & Biomechanical Validation
-
+# Markerless Gait Analysis for Cerebral Palsy
 Master's Thesis · ETH Zürich · SCAI Lab
 **ScAIt — Scalable AI for Gait**
 Leonardo Palestra
