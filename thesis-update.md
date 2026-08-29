@@ -2,7 +2,6 @@
 
 > Living doc. Edit sections in place — no timeline, no changelog.
 
-**Deadline:** Sep 15 — full pipeline + presentation. **Supervisors:** Diego, Shreyasvi (Shrey). Senior: Riener.
 
 **Central question:** do general-purpose HMR models, trained on normal gait, hold up on pathological (CP) gait — and where specifically do they fail?
 
