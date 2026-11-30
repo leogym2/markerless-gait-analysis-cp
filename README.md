@@ -9,14 +9,6 @@ MSc thesis in Data Science · research carried out at the [SCAI Lab](https://sca
 ![OpenSim](https://img.shields.io/badge/OpenSim-4.5-1F4E79)
 ![SLURM](https://img.shields.io/badge/HPC-SLURM%20%C2%B7%20RTX%205090-555555)
 
-<p align="center">
-  <a href="assets/pipeline_demo.mp4">
-    <img src="assets/pipeline_demo.gif" alt="Pipeline demo: input video, 3D reconstruction, OpenSim model and joint kinematics" width="100%">
-  </a>
-  <br>
-  <sub>Demo on an adult volunteer (face pixelated). Click for the full 40 s video: reconstruction, gait cycles and clinical interpretation.</sub>
-</p>
-
 ---
 
 ## The problem
@@ -81,18 +73,6 @@ Fine-tuned predictions are always evaluated on subjects held out from training (
 - **Fine-tuning pays off where it matters for gait:** the largest gains are on the lower limb, and the pelvis, the weak point of several video models, improves as well.
 - **An open limitation:** ankle dorsiflexion gets slightly worse after fine-tuning. The degradation is not specific to the orthosis condition, so the shoe or orthosis alone does not explain it; the foot geometry of the ground-truth fits is the main suspect.
 
-<p align="center">
-  <img src="assets/gait_cycles.jpg" alt="Hip, knee and ankle angles with detected gait cycles, off-the-shelf vs fine-tuned" width="100%">
-  <br>
-  <sub>Right-leg hip, knee and ankle angles from the demo video, with heel strikes and toe-offs detected automatically. Dashed: off-the-shelf model. Solid: SAM3D-CP.</sub>
-</p>
-
-<p align="center">
-  <img src="assets/clinical_interpretation.jpg" alt="From kinematics to clinical interpretation: condition comparison, feature analysis and body map" width="100%">
-  <br>
-  <sub>From kinematics to clinical interpretation. Panels 8 and 9 show cohort-level results on the clinical dataset. The "with orthosis" curve in panel 7 is a synthetic illustration, labelled as such in the figure.</sub>
-</p>
-
 ## Method details
 
 <details>
@@ -141,6 +121,6 @@ This repository documents the project and its results. The training and evaluati
 
 ## Acknowledgements
 
-Thanks to the SCAI Lab team, in particular Shreyasvi Natraj for day-to-day supervision, and Yasmine Kroknes-Gomez for the keypoint-based route (PAFUSE-CP) shown alongside SAM3D-CP in the demo video.
+Thanks to the SCAI Lab team, in particular Shreyasvi Natraj for day-to-day supervision, and Yasmine Kroknes-Gomez for the keypoint-based route (PAFUSE-CP).
 
 **Contact:** Leonardo Palestra · [GitHub](https://github.com/leogym2)
